@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registration Form</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            background: linear-gradient(
+                135deg, #667eea, #764ba2, #43cea2
+            );
+        }
+
+        .container {
+            width: 380px;
+            padding: 30px;
+
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 20px;
+
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+            color: white;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+        }
+
+        .field {
+            width: 100%;
+            padding: 11px;
+            margin-bottom: 18px;
+
+            border: 1px solid rgba(255,255,255,0.4);
+            border-radius: 8px;
+            background: rgba(255,255,255,0.2);
+
+            color: white;
+            outline: none;
+        }
+
+        .field::placeholder {
+            color: #eeeeee;
+        }
+
+
+.field:focus {
+    background: rgba(255, 255, 255, 0.35);
+    border: 1px solid #00e5a8;
+
+    box-shadow: 0 0 12px rgba(0, 229, 168, 0.5);
+
+    transform: scale(1.02);
+    transition: 0.3s;
+}
+
+.field:not(:placeholder-shown) {
+    background: rgba(0, 229, 168, 0.18);
+    border: 1px solid #00e5a8;
+    color: white;
+}
+
+.field {
+    transition: all 0.3s ease;
+}
+
+        .options {
+            margin-bottom: 18px;
+        }
+
+        .options label {
+            display: inline-block;
+            margin-right: 10px;
+        }
+
+        input[type="radio"],
+        input[type="checkbox"] {
+            accent-color: #00e5a8;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+
+            background: #00e5a8;
+            color: #17202a;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: white;
+            transform: scale(1.03);
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Registration Form</h2>
+
+        <form>
+
+            <label>Full Name</label>
+            <input class="field" type="text"
+                   placeholder="Enter your name">
+
+            <label>Email</label>
+            <input class="field" type="email"
+                   placeholder="Enter your email">
+
+            <label>Password</label>
+            <input class="field" type="password"
+                   placeholder="Enter password">
+
+            <label>Gender</label>
+            <div class="options">
+                <label><input type="radio" name="gender"> Male</label>
+                <label><input type="radio" name="gender"> Female</label>
+                <label><input type="radio" name="gender"> Other</label>
+            </div>
+
+            <label>Hobbies</label>
+            <div class="options">
+                <label><input type="checkbox"> Reading</label>
+                <label><input type="checkbox"> Coding</label>
+                <label><input type="checkbox"> Sports</label>
+            </div>
+
+            <button class="btn" type="submit">
+                Register
+            </button>
+
+        </form>
+
+    </div>
+
+</body>
+</html>
