@@ -1,21 +1,149 @@
 
+<?php
+session_start();
+
+$message = "";
+
+// Form submission
+if (isset($_POST["submit"])) {
+
+    $name = htmlspecialchars(trim($_POST["username"]));
+
+    if ($name != "") {
+
+        // Create Session
+        $_SESSION["username"] = $name;
+
+        // Create Cookie (1 hour)
+        setcookie("username", $name, time() + 3600, "/");
+
+        header("Location: session_cookie.php");
+        exit();
+    }
+}
+
+// Delete session and cookie
+if (isset($_POST["logout"])) {
+
+    session_unset();
+    session_destroy();
+
+    setcookie("username", "", time() - 3600, "/");
+
+    header("Location: session_cookie.php");
+    exit();
+}
+?>
+
 <!DOCTYPE html>
 <html>
 <head>
-    <title>PHP Practical</title>
+    <title>PHP Session and Cookies</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            width: 350px;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 12px 0;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+        }
+
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 7px;
+            background: #667eea;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #4b5fc0;
+        }
+
+        .result {
+            background: #eef3ff;
+            padding: 12px;
+            margin-top: 15px;
+            border-radius: 8px;
+        }
+    </style>
 </head>
+
 <body>
+
+<div class="container">
 
     <h2>PHP Session Tracking</h2>
 
-    <form action="session.php" method="POST">
+    <form method="POST">
 
-        <label>Enter Your Name:</label>
-        <input type="text" name="username" required>
+        <input type="text"
+               name="username"
+               placeholder="Enter your name"
+               required>
 
-        <button type="submit">Submit</button>
+        <br>
+
+        <button type="submit" name="submit">
+            Submit
+        </button>
 
     </form>
+
+    <?php if (isset($_SESSION["username"])) { ?>
+
+        <div class="result">
+
+            <h3>Welcome <?php echo $_SESSION["username"]; ?>!</h3>
+
+            <p>Session: Active</p>
+
+            <p>Cookie:
+            <?php
+            if (isset($_COOKIE["username"])) {
+                echo htmlspecialchars($_COOKIE["username"]);
+            } else {
+                echo "Created, available after page reload";
+            }
+            ?>
+            </p>
+
+        </div>
+
+        <form method="POST">
+            <button type="submit" name="logout">
+                Logout
+            </button>
+        </form>
+
+    <?php } ?>
+
+</div>
 
 </body>
 </html>
